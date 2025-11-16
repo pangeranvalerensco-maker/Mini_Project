@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Detail Kelas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    
+    <h2 th:text="${kelas.nama}"></h2>
+    <p>Kode: <span th:text="${kelas.kode}"></span></p>
+    <p>Deskripsi: <span th:text="${kelas.deskripsi}"></span></p>
+    <p>Kapasitas: <span th:text="${kelas.kapasitas}"></span></p>
+    <p>Peserta Saat Ini: <span th:text="${#lists.size(peserta)}"></span></p>
+    
+    <h3>Daftar Peserta</h3>
+    
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Nama</th>
+            <th>Email</th>
+            <th>HP</th>
+            <th>Aksi</th>
+        </tr>
+        
+        <tr th:each="p : ${peserta}">
+            <td th:text="${p.nama}"></td>
+            <td th:text="${p.email}"></td>
+            <td th:text="${p.hp}"></td>
+            
+            <td>
+                <form th:action="@{'/peserta/hapus/' + ${kelas.kode} + '/' + ${p.email}}" method="post">
+                    <button type="submit">Hapus</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    
+    <br>
+    <a th:href="@{'/peserta/daftar/' + ${kelas.kode}}">Daftar Peserta Baru</a><br>
+    <a href="/kelas">Kembali</a>
+    
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

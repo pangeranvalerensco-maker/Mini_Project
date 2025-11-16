@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Tambah Kelas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    
+    <h2>Tambah Kelas Baru</h2>
+    
+    <p style="color:red;" th:text="${error}"></p>
+    
+    <form th:action="@{/kelas/simpan}" method="post" th:object="${kelas}">
+        Kode: <input type="text" th:field="*{kode}"><br><br>
+        Nama: <input type="text" th:field="*{nama}"><br><br>
+        Deskripsi: <textarea th:field="*{deskripsi}"></textarea><br><br>
+        Kapasitas: <input type="number" th:field="*{kapasitas}"><br><br>
+        Harga: <input type="number" th:field="*{harga}"><br><br>
+        
+        <button type="submit">Simpan</button>
+    </form>
+    
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

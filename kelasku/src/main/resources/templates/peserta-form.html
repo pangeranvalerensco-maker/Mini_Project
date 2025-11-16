@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Daftar Peserta</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    
+    <h2>Daftar Peserta Untuk Kelas <span th:text="${kode}"></span></h2>
+    
+    <p style="color:red;" th:text="${error}"></p>
+    
+    <form th:action="@{/peserta/simpan}" method="post">
+        <input type="hidden" name="kodeKelas" th:value="${kode}">
+        
+        Nama: <input type="text" name="nama" th:value="${peserta.nama}"><br><br>
+        Email: <input type="text" name="email" th:value="${peserta.email}"><br><br>
+        Nomor HP: <input type="text" name="hp" th:value="${peserta.hp}"><br><br>
+        
+        <button type="submit">Daftar</button>
+    </form>
+    
+    <script src="/js/main.js"></script>
+</body>
+
+</html>
